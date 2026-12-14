@@ -1,343 +1,156 @@
-# UET.MAT1052 - Xác suất thống kê
-
-**Đây là bản thực hành Matplotlib/Plotly trên nhánh `matplotlib-plotly`.** Bản public mặc định dùng Plotnine tại [nhánh main](https://github.com/h2bach/UET.MAT1052-Labs-Materials/tree/main).
-
-Hai bản có cùng nội dung thống kê, bài tập và dữ liệu. Mỗi notebook có lộ trình **học trên lớp – tự luyện – đọc sâu** và thí nghiệm bổ sung.
-
-
-## Học liệu tương tác bằng Jupyter Notebook
+# UET.MAT1052 · Xác suất thống kê
 
 **ThS. Hoàng Hữu Bách**<br>
-**BM. Khoa học & Kỹ thuật tính toán - Khoa Công nghệ Thông tin, VNU-UET**
+BM. Khoa học & Kỹ thuật tính toán - Khoa Công nghệ Thông tin, VNU-UET
 
-## Bản notebook trong thư mục này
+**Bản Matplotlib và Plotly** · [Bắt đầu từ tuần 01](./W1_CauHoiVaDuLieu.ipynb) · [Tải toàn bộ học liệu (.zip)](https://github.com/h2bach/UET.MAT1052-Labs-Materials/archive/refs/heads/matplotlib-plotly.zip) · [Hướng dẫn vẽ biểu đồ](./HUONG_DAN_PLOT.md)
 
-Thư mục `Notebooks-Matplotlib-Plotly` dùng branch [`matplotlib-plotly`](https://github.com/h2bach/UET.MAT1052-Labs-Materials/tree/matplotlib-plotly). Toàn bộ **15 notebook** của Tuần 1–7, 9–15 và bản TFT dùng backend của branch này. Hai phiên bản giữ cùng nội dung thống kê, lý thuyết, ví dụ và bài tập, kể cả phần Grammar of Graphics.
+Từ một bảng dữ liệu, ta có thể mô tả những gì đã quan sát, ước lượng một đặc trưng của tổng thể, đánh giá tác động của một can thiệp hoặc dự đoán kết quả mới. Mỗi mục tiêu đòi hỏi một cách phân tích và một cách kiểm tra kết luận riêng.
 
-Notebook dùng Matplotlib cho hình tĩnh và Plotly cho các hoạt động thay tham số, đọc thông tin bằng rê chuột hoặc xem đồ thị 3D.
+## Bài thực hành theo tuần
 
-Xem [hướng dẫn code vẽ biểu đồ](./HUONG_DAN_PLOT.md) dành riêng cho branch này.
+Kho học liệu có 14 bài theo tuần và một bài bổ sung về TFT. Ta chọn **tên bài** để đọc trên GitHub hoặc **Mở** để thực hành trên Google Colab. Khi bắt đầu một phiên Colab mới, ta cần [nạp dữ liệu đi kèm](#google-colab) trước khi chạy bài.
 
-Cài thư viện từ thư mục này: `python -m pip install -r requirements.txt`.
+| Tuần | Bài thực hành | Câu hỏi trọng tâm | Colab |
+|:---:|---|---|:---:|
+| 01 | [Câu hỏi và dữ liệu](./W1_CauHoiVaDuLieu.ipynb) | Từ bảng giấy phép thú cưng ở Seattle, ta có thể kết luận điều gì về số thú cưng trong thành phố? | [Mở](https://colab.research.google.com/github/h2bach/UET.MAT1052-Labs-Materials/blob/matplotlib-plotly/W1_CauHoiVaDuLieu.ipynb) |
+| 02 | [Tóm tắt dữ liệu](./W2_TomTatDuLieu.ipynb) | Khi nào trung vị mô tả một giá trị điển hình tốt hơn trung bình? | [Mở](https://colab.research.google.com/github/h2bach/UET.MAT1052-Labs-Materials/blob/matplotlib-plotly/W2_TomTatDuLieu.ipynb) |
+| 03 | [Ngữ pháp đồ họa và điều kiện hóa](./W3_NguPhapDoHoaVaDieuKienHoa.ipynb) | Vì sao mối liên hệ trên toàn bộ dữ liệu có thể đảo chiều khi ta phân tích từng nhóm? | [Mở](https://colab.research.google.com/github/h2bach/UET.MAT1052-Labs-Materials/blob/matplotlib-plotly/W3_NguPhapDoHoaVaDieuKienHoa.ipynb) |
+| 03+ | [Thực hành bổ sung với TFT](./W3_TFT_NguPhapDoHoaVaDieuKienHoa.ipynb) | Ta so sánh kết quả giữa các nhóm trong dữ liệu trận đấu mô phỏng như thế nào? [Giải thích từng ô mã](./W3_TFT_GiaiThichTungCell.md) | [Mở](https://colab.research.google.com/github/h2bach/UET.MAT1052-Labs-Materials/blob/matplotlib-plotly/W3_TFT_NguPhapDoHoaVaDieuKienHoa.ipynb) |
+| 04 | [Tương quan và hồi quy tuyến tính](./W4_TuongQuanVaHoiQuyTuyenTinh.ipynb) | Hệ số góc và phần dư cho biết điều gì về mối liên hệ giữa hai biến? | [Mở](https://colab.research.google.com/github/h2bach/UET.MAT1052-Labs-Materials/blob/matplotlib-plotly/W4_TuongQuanVaHoiQuyTuyenTinh.ipynb) |
+| 05 | [Xác suất và biến cố](./W5_NenTangVaTinhToanXacSuat.ipynb) | Thông tin về một biến cố làm thay đổi xác suất của biến cố khác như thế nào? | [Mở](https://colab.research.google.com/github/h2bach/UET.MAT1052-Labs-Materials/blob/matplotlib-plotly/W5_NenTangVaTinhToanXacSuat.ipynb) |
+| 06 | [Phân phối và biến ngẫu nhiên](./W6_PhanPhoiVaBienNgauNhien.ipynb) | Khi lấy mẫu có hoàn lại và không hoàn lại, ta chọn phân phối nào để mô tả số lần thành công? | [Mở](https://colab.research.google.com/github/h2bach/UET.MAT1052-Labs-Materials/blob/matplotlib-plotly/W6_PhanPhoiVaBienNgauNhien.ipynb) |
+| 07 | [Kỳ vọng, phương sai và xấp xỉ chuẩn](./W7_KyVongPhuongSaiVaXapXiChuan.ipynb) | Khi tăng cỡ mẫu, độ phân tán của tổng và của trung bình thay đổi ra sao? | [Mở](https://colab.research.google.com/github/h2bach/UET.MAT1052-Labs-Materials/blob/matplotlib-plotly/W7_KyVongPhuongSaiVaXapXiChuan.ipynb) |
+| 08 | **Kiểm tra giữa kỳ** | Ôn tập kiến thức tuần 01–07. Tuần này không có notebook riêng. | — |
+| 09 | [Lấy mẫu và khoảng tin cậy](./W9_TuMauDenTongTheVaKhoangTinCay.ipynb) | Việc hỏi thêm sinh viên ở hàng đầu có khắc phục được sai lệch khi ước lượng trung bình của cả lớp không? | [Mở](https://colab.research.google.com/github/h2bach/UET.MAT1052-Labs-Materials/blob/matplotlib-plotly/W9_TuMauDenTongTheVaKhoangTinCay.ipynb) |
+| 10 | [Bootstrap và kiểm định giả thuyết](./W10_BootstrapVaMoDauKiemDinh.ipynb) | Với 62 trong 100 linh kiện đạt chuẩn, vì sao ta dùng hai phân phối khác nhau để ước lượng sai số và tính giá trị p? | [Mở](https://colab.research.google.com/github/h2bach/UET.MAT1052-Labs-Materials/blob/matplotlib-plotly/W10_BootstrapVaMoDauKiemDinh.ipynb) |
+| 11 | [Kiểm định hai mẫu và χ²](./W11_KiemDinhHaiMauVaChiBinhPhuong.ipynb) | Khi nào ta so sánh hai mẫu độc lập, khi nào ta tính hiệu theo cặp và khi nào ta dùng bảng tần số? | [Mở](https://colab.research.google.com/github/h2bach/UET.MAT1052-Labs-Materials/blob/matplotlib-plotly/W11_KiemDinhHaiMauVaChiBinhPhuong.ipynb) |
+| 12 | [Kết quả tiềm năng và tác động trung bình](./W12_QuanHeNhanQua.ipynb) | Vì sao chênh lệch huyết áp giữa hai nhóm có thể trái dấu với tác động của việc thay thuốc? | [Mở](https://colab.research.google.com/github/h2bach/UET.MAT1052-Labs-Materials/blob/matplotlib-plotly/W12_QuanHeNhanQua.ipynb) |
+| 13 | [Thiết kế thí nghiệm và nghiên cứu quan sát](./W13_ThietKeThiNghiemVaNghienCuuQuanSat.ipynb) | Khi mỗi trường áp dụng một chương trình chung, vì sao 400 học sinh ở 8 trường không tương đương 400 quan sát độc lập? | [Mở](https://colab.research.google.com/github/h2bach/UET.MAT1052-Labs-Materials/blob/matplotlib-plotly/W13_ThietKeThiNghiemVaNghienCuuQuanSat.ipynb) |
+| 14 | [Đánh giá mô hình hồi quy](./W14_DanhGiaVaCaiThienDuDoan.ipynb) | Một hệ số góc có ý nghĩa thống kê có đủ để dự đoán chính xác quãng đường dừng xe không? | [Mở](https://colab.research.google.com/github/h2bach/UET.MAT1052-Labs-Materials/blob/matplotlib-plotly/W14_DanhGiaVaCaiThienDuDoan.ipynb) |
+| 15 | [Quá khớp và hồi quy logistic](./W15_QuaKhopVaHoiQuyLogistic.ipynb) | Vì sao mô hình dự đoán đúng 98% vẫn có thể bỏ sót mọi sản phẩm lỗi? | [Mở](https://colab.research.google.com/github/h2bach/UET.MAT1052-Labs-Materials/blob/matplotlib-plotly/W15_QuaKhopVaHoiQuyLogistic.ipynb) |
 
-## 1. Giới thiệu học phần
+[Hướng dẫn tuần 09–15](./README_W09_W15.md) · [Tra cứu ví dụ và bài tập theo trang bài giảng](./SOURCE_ALIGNMENT.md) · [Danh mục 22 tệp dữ liệu](./datasets/README.md)
 
-UET.MAT1052 - Xác suất thống kê giúp sinh viên hình thành một quy trình làm việc có căn cứ với dữ liệu: đặt câu hỏi, nhận diện cấu trúc dữ liệu, mô tả và trực quan hóa, xây dựng mô hình, đánh giá mức độ chắc chắn, rồi diễn giải kết quả trong đúng bối cảnh.
+## Chọn phiên bản
 
-Lộ trình môn học đi từ dữ liệu và thống kê mô tả đến xác suất, suy luận thống kê, phân tích nhân quả và dự đoán. Qua đó, sinh viên từng bước phát triển bốn nhóm năng lực chính:
+Hai phiên bản dùng chung kiến thức thống kê, dữ liệu và bài tập. Ta chọn một phiên bản theo thư viện vẽ đang sử dụng.
 
-- phân loại, mô tả và trực quan hóa dữ liệu;
-- hiểu xác suất, biến ngẫu nhiên và các phân phối thông dụng;
-- vận dụng ước lượng, kiểm định và hồi quy;
-- phân tích thiết kế nghiên cứu, quan hệ nhân quả và bài toán dự đoán.
-
-Python 3 là ngôn ngữ thực hành chính thức. Notebook có thể chạy bằng JupyterLab trên máy cá nhân hoặc Google Colab trên trình duyệt.
-
-## 2. Lộ trình 15 buổi theo đề cương
-
-| Buổi | Chủ đề | Nội dung chính | Notebook hiện có |
-|---:|---|---|---|
-| 1 | Các câu hỏi và dữ liệu | Vai trò của dữ liệu; các loại khẳng định; phân loại dữ liệu; đơn vị quan sát, biến và khung dữ liệu | [`W1_CauHoiVaDuLieu.ipynb`](./W1_CauHoiVaDuLieu.ipynb) |
-| 2 | Tóm tắt dữ liệu (1/3) | Bảng liên hợp; số đếm và tỉ lệ; dữ liệu phân loại; dữ liệu số; biểu đồ và mô tả phân phối | [`W2_TomTatDuLieu.ipynb`](./W2_TomTatDuLieu.ipynb) |
-| 3 | Tóm tắt dữ liệu (2/3) | Ngữ pháp đồ họa; thuộc tính hình ảnh; hình học; điều kiện hóa; lọc; pipeline và phép toán theo nhóm | [`W3_NguPhapDoHoaVaDieuKienHoa.ipynb`](./W3_NguPhapDoHoaVaDieuKienHoa.ipynb) |
-| 4 | Tóm tắt dữ liệu (3/3) | Tương quan; hồi quy tuyến tính đơn; hồi quy đa biến; biến phân loại và diễn giải hệ số | [`W4_TuongQuanVaHoiQuyTuyenTinh.ipynb`](./W4_TuongQuanVaHoiQuyTuyenTinh.ipynb) |
-| 5 | Khái quát dữ liệu (1/7) | Nền tảng và tiên đề xác suất; sơ đồ Venn; xác suất có điều kiện; độc lập; quy tắc cộng và nhân | [`W5_NenTangVaTinhToanXacSuat.ipynb`](./W5_NenTangVaTinhToanXacSuat.ipynb) |
-| 6 | Khái quát dữ liệu (2/7) | Phân phối xác suất; quy tắc đếm; biến ngẫu nhiên rời rạc; nhị thức, siêu bội và hàm phân phối tích lũy | [`W6_PhanPhoiVaBienNgauNhien.ipynb`](./W6_PhanPhoiVaBienNgauNhien.ipynb) |
-| 7 | Khái quát dữ liệu (3/7) | Kỳ vọng; phương sai; độ lệch chuẩn; phân phối liên tục; tổng và trung bình; định lý giới hạn trung tâm | [`W7_KyVongPhuongSaiVaXapXiChuan.ipynb`](./W7_KyVongPhuongSaiVaXapXiChuan.ipynb) |
-| 8 | Kiểm tra giữa kỳ | Ôn tập và đánh giá thống kê mô tả, trực quan hóa, xác suất và các phân phối thông dụng | Chưa có trong repository |
-| 9 | Khái quát dữ liệu (5/7) | Mẫu và quần thể; nguồn sai số; phân phối mẫu; khoảng tin cậy cho trung bình và tỉ lệ | [`W9_TuMauDenTongTheVaKhoangTinCay.ipynb`](./W9_TuMauDenTongTheVaKhoangTinCay.ipynb) |
-| 10 | Khái quát dữ liệu (6/7) | Bootstrap; mở đầu kiểm định giả thuyết; p-value và các thành phần của một kiểm định | [`W10_BootstrapVaMoDauKiemDinh.ipynb`](./W10_BootstrapVaMoDauKiemDinh.ipynb) |
-| 11 | Khái quát dữ liệu (7/7) | Kiểm định giả thuyết; một phía và hai phía; mức ý nghĩa; sai lầm loại I và sức mạnh kiểm định | [`W11_KiemDinhHaiMauVaChiBinhPhuong.ipynb`](./W11_KiemDinhHaiMauVaChiBinhPhuong.ipynb) |
-| 12 | Phân tích nhân quả (1/2) | Phản thực; thách thức của nhân quả; thí nghiệm ngẫu nhiên và nguyên tắc thiết kế thực nghiệm | [`W12_QuanHeNhanQua.ipynb`](./W12_QuanHeNhanQua.ipynb) |
-| 13 | Phân tích nhân quả (2/2) | Nghiên cứu quan sát; thí nghiệm tự nhiên; nhiễu ẩn; thiết kế trước/sau và dữ liệu theo thời gian | [`W13_ThietKeThiNghiemVaNghienCuuQuanSat.ipynb`](./W13_ThietKeThiNghiemVaNghienCuuQuanSat.ipynb) |
-| 14 | Dự đoán (1/2) | Khái niệm dự đoán; hồi quy tuyến tính; đánh giá và cải thiện mô hình dự đoán | [`W14_DanhGiaVaCaiThienDuDoan.ipynb`](./W14_DanhGiaVaCaiThienDuDoan.ipynb) |
-| 15 | Dự đoán (2/2) | Quá khớp; tập huấn luyện và tập kiểm tra; hồi quy logistic | [`W15_QuaKhopVaHoiQuyLogistic.ipynb`](./W15_QuaKhopVaHoiQuyLogistic.ipynb) |
-
-## 3. Học liệu hiện có
-
-| Tuần | Trọng tâm thực hành | Dữ liệu tiêu biểu | Mở trên Colab |
-|---|---|---|---|
-| [Tuần 1 - Câu hỏi và dữ liệu](./W1_CauHoiVaDuLieu.ipynb) | Bốn loại khẳng định; đơn vị quan sát, biến, giá trị; dữ liệu số và phân loại; cấu trúc data frame; giới hạn của dữ liệu | `seattlepets`, `email50`, `loan50`, `mcu_films`, `penguins` | [Mở W1 bằng Colab](https://colab.research.google.com/github/h2bach/UET.MAT1052-Labs-Materials/blob/matplotlib-plotly/W1_CauHoiVaDuLieu.ipynb) |
-| [Tuần 2 - Tóm tắt dữ liệu](./W2_TomTatDuLieu.ipynb) | Bảng đếm và bảng liên hợp; tỉ lệ có điều kiện; histogram, density, violin, boxplot; trung bình, trung vị, mốt, phương sai, độ lệch chuẩn và IQR | `penguins`, `loans`, `loan50`, `gpa_study_hours` | [Mở W2 bằng Colab](https://colab.research.google.com/github/h2bach/UET.MAT1052-Labs-Materials/blob/matplotlib-plotly/W2_TomTatDuLieu.ipynb) |
-| [Tuần 3 - Ngữ pháp đồ họa và điều kiện hóa](./W3_NguPhapDoHoaVaDieuKienHoa.ipynb) | Dữ liệu - ánh xạ - hình học; lọc; pipeline; `groupby`; tóm tắt theo nhóm; phân phối biên và có điều kiện; nghịch lý Simpson | `penguins`, `arbuthnot`, `msleep` | [Mở W3 bằng Colab](https://colab.research.google.com/github/h2bach/UET.MAT1052-Labs-Materials/blob/matplotlib-plotly/W3_NguPhapDoHoaVaDieuKienHoa.ipynb) |
-| [Tuần 4 - Tương quan và hồi quy tuyến tính](./W4_TuongQuanVaHoiQuyTuyenTinh.ipynb) | Biểu đồ phân tán; tương quan Pearson; hồi quy đơn và đa biến; phần dư; bình phương tối thiểu; ngoại suy; biến chỉ báo; nhiễu và giới hạn của diễn giải nhân quả | `poverty_mo_phong`, `allbacks`, `zagat` | [Mở W4 bằng Colab](https://colab.research.google.com/github/h2bach/UET.MAT1052-Labs-Materials/blob/matplotlib-plotly/W4_TuongQuanVaHoiQuyTuyenTinh.ipynb) |
-| [Tuần 5 - Nền tảng và tính toán xác suất](./W5_NenTangVaTinhToanXacSuat.ipynb) | Biến cố; tiên đề; có điều kiện; độc lập; toàn phần và Bayes; đủ 18 bài tập gốc | Bảng số đếm của slide; phép liệt kê; mô phỏng xúc xắc | [Mở W5 bằng Colab](https://colab.research.google.com/github/h2bach/UET.MAT1052-Labs-Materials/blob/matplotlib-plotly/W5_NenTangVaTinhToanXacSuat.ipynb) |
-| [Tuần 6 - Phân phối và biến ngẫu nhiên](./W6_PhanPhoiVaBienNgauNhien.ipynb) | Quy tắc đếm; PMF/CDF; đều, Bernoulli, nhị thức, siêu bội, Poisson; đủ 21 ví dụ gốc | Phép đếm chính xác; mô hình hộp; mô phỏng theo giả định | [Mở W6 bằng Colab](https://colab.research.google.com/github/h2bach/UET.MAT1052-Labs-Materials/blob/matplotlib-plotly/W6_PhanPhoiVaBienNgauNhien.ipynb) |
-| [Tuần 7 - Kỳ vọng, phương sai và xấp xỉ chuẩn](./W7_KyVongPhuongSaiVaXapXiChuan.ipynb) | Kỳ vọng/SD; liên tục; chuẩn; luật số lớn; CLT; đủ 15 ví dụ và 10 bài tập gốc | Hộp 10 vé; roulette; mô phỏng iid và tổng/trung bình | [Mở W7 bằng Colab](https://colab.research.google.com/github/h2bach/UET.MAT1052-Labs-Materials/blob/matplotlib-plotly/W7_KyVongPhuongSaiVaXapXiChuan.ipynb) |
-
-Cả 15 notebook có hướng dẫn Plot theo đúng thư viện của branch, kèm nội dung thống kê, ví dụ, thực hành và đáp án. Bắt đầu với [hướng dẫn Plot](./HUONG_DAN_PLOT.md), rồi mở bài theo thứ tự Tuần 1–7. Lý thuyết Grammar of Graphics giữ nguyên. Các hình nguồn nằm trong `figures/`; ảnh Tuần 6–7 cũng được nhúng trực tiếp trong notebook.
-
-Các notebook sử dụng `numpy`, `pandas`, `matplotlib`, `scipy`, `plotly` và `statsmodels`. Đồ thị Plotly hỗ trợ interactive learning đối với các dữ liệu số/hình ảnh có thể thay đổi được, bộ điều khiển và hình 3D; trải nghiệm hiển thị tương tác tốt nhất khi máy có kết nối Internet.
-
-Các notebook đọc dữ liệu bằng đường dẫn tương đối `datasets/<tên-file>`. Vì vậy, hãy giữ nguyên cấu trúc thư mục và khởi động JupyterLab từ thư mục gốc của repository. Không nên chép riêng notebook sang một thư mục khác nếu chưa điều chỉnh đường dẫn dữ liệu và hình ảnh.
-
-## 4. Bắt đầu nhanh
-
-### Lấy học liệu
-
-Nếu đã cài Git:
-
-```bash
-git clone --branch matplotlib-plotly --single-branch https://github.com/h2bach/UET.MAT1052-Labs-Materials.git
-cd UET.MAT1052-Labs-Materials
-```
-
-Nếu chưa dùng Git, tải file ZIP của branch đã chọn từ [trang branch](https://github.com/h2bach/UET.MAT1052-Labs-Materials/tree/matplotlib-plotly), giải nén, sau đó mở thư mục vừa giải nén.
-
-### Tạo môi trường khuyến nghị
-
-Sau khi cài Anaconda, mở **Anaconda Prompt** trên Windows hoặc **Terminal** trên macOS và chạy một lần:
-
-```bash
-conda create -n uet-mat1052-matplotlib-plotly -c conda-forge python=3.12 jupyterlab numpy pandas matplotlib scipy plotly statsmodels
-conda activate uet-mat1052-matplotlib-plotly
-```
-
-Mỗi lần học, kích hoạt môi trường, chuyển đến thư mục repository rồi mở JupyterLab:
-
-```bash
-conda activate uet-mat1052-matplotlib-plotly
-cd "duong-dan-den/UET.MAT1052-Labs-Materials"
-jupyter lab
-```
-
-Hướng dẫn từng bước cho Windows, macOS và Google Colab nằm trong phần [Phụ lục](#phụ-lục-a---cài-anaconda-và-jupyterlab-trên-windows).
-
-## 5. Dữ liệu
-
-Repository có 22 file CSV phục vụ trực tiếp cho các hoạt động học tập.
-
-| File | Đơn vị quan sát hoặc nội dung | Dùng ở |
+| Phiên bản | Nhánh GitHub | Tải trọn bộ |
 |---|---|---|
-| `seattlepets.csv` | 52.519 giấy phép thú cưng tại Seattle | W1 |
-| `email50.csv` | 50 thư điện tử với các đặc trưng phục vụ phân tích spam | W1 |
-| `mcu_films.csv` | 23 phim thuộc Marvel Cinematic Universe | W1 |
-| `penguins.csv` | 344 chim cánh cụt Palmer | W1-W3 |
-| `loan50.csv` | 50 khoản vay với nhiều thuộc tính | W1-W2 |
-| `loans.csv` | 10.000 khoản vay với bốn biến được chọn | W2 |
-| `gpa_study_hours.csv` | GPA và số giờ tự học của 193 sinh viên | W2 |
-| `arbuthnot.csv` | Số trẻ được ghi nhận theo năm tại London, 1629-1710 | W3 |
-| `msleep.csv` | Thời gian ngủ và đặc trưng của 83 loài động vật có vú | W3 |
-| `poverty_mo_phong.csv` | Dữ liệu mô phỏng về tốt nghiệp và nghèo đói của 51 bang | W4 |
-| `allbacks.csv` | Thể tích, diện tích, khối lượng và loại bìa của 15 cuốn sách | W4 |
-| `zagat.csv` | Đánh giá 168 nhà hàng Ý tại Manhattan | W4 |
+| Plotnine | [main](https://github.com/h2bach/UET.MAT1052-Labs-Materials/tree/main) và [plotnine](https://github.com/h2bach/UET.MAT1052-Labs-Materials/tree/plotnine) có cùng nội dung | [ZIP Plotnine](https://github.com/h2bach/UET.MAT1052-Labs-Materials/archive/refs/heads/main.zip) |
+| Matplotlib và Plotly | [matplotlib-plotly](https://github.com/h2bach/UET.MAT1052-Labs-Materials/tree/matplotlib-plotly) | [ZIP Matplotlib và Plotly](https://github.com/h2bach/UET.MAT1052-Labs-Materials/archive/refs/heads/matplotlib-plotly.zip) |
 
-Nguồn, giấy phép và ghi chú chi tiết cho từng bộ dữ liệu được trình bày tại [`datasets/README.md`](./datasets/README.md). Dữ liệu mô phỏng được ghi rõ để tránh nhầm với quan sát thực tế.
+Ta dùng Matplotlib để dựng hình tĩnh và Plotly để khảo sát các giá trị khác nhau bằng thanh trượt. Ba ví dụ ở tuần 09, 14 và 15 lần lượt minh họa cỡ mẫu, đòn bẩy và ngưỡng phân loại.
 
-## 6. Nguồn và ghi nhận
+## Google Colab
 
-Lộ trình nội dung bám theo học phần UET.MAT1052, biên dịch bởi TS. Hoàng Thị Điệp, TS. Nghiêm Nguyễn Việt Dũng, TS. Lê Thị Hường, Khoa Công nghệ Thông tin, Trường Đại học Công nghệ, ĐHQGHN. Cách tổ chức các chủ đề có tham khảo Stat 20 - *Introduction to Probability and Statistics* của UC Berkeley cùng các tài liệu và bộ dữ liệu thống kê mở.
+1. Ta chọn **Mở** ở hàng tương ứng với tuần học. Để lưu bài làm, ta chọn **File → Save a copy in Drive** và làm việc trên bản sao.
+2. Liên kết mở từng notebook riêng lẻ. Để có cả hai thư mục `datasets/` và `figures/`, ta thêm một ô mã ở đầu bài và chạy đoạn sau trong mỗi phiên mới.
 
----
+```python
+from pathlib import Path
+import os
+import subprocess
 
-## Notebook tuần 09–15
+thu_muc = Path("/content/mat1052-matplotlib-plotly")
+if not thu_muc.exists():
+    subprocess.run([
+        "git", "clone", "--depth", "1", "--branch", "matplotlib-plotly",
+        "https://github.com/h2bach/UET.MAT1052-Labs-Materials.git", str(thu_muc)
+    ], check=True)
 
-Mỗi bài gồm phần giải thích, ví dụ tính bằng tay, mã Python và bài tập có lời giải. Ta có thể mở [hướng dẫn thực hành tuần 09–15](./README_W09_W15.md) hoặc [tra cứu từng mục theo trang bài giảng](./SOURCE_ALIGNMENT.md).
+os.chdir(thu_muc)
+print("Số tệp CSV:", len(list(Path("datasets").glob("*.csv"))))
+```
 
-| Tuần | Bài |
+Khi kết quả là `Số tệp CSV: 22`, ta chạy các ô của bài theo thứ tự bằng `Shift + Enter`. Nếu phiên làm việc thiếu thư viện, ta chạy lệnh sau trong một ô riêng.
+
+```python
+%pip install -q numpy pandas scipy statsmodels matplotlib plotly
+```
+
+Trước khi kết thúc phiên, ta lưu bản đã chỉnh sửa vào Google Drive hoặc tải tệp về máy. Ô chuẩn bị dữ liệu chỉ cần có trong bản dùng trên Colab.
+
+## JupyterLab trên máy cá nhân
+
+Ta có thể [tải bản Matplotlib và Plotly](https://github.com/h2bach/UET.MAT1052-Labs-Materials/archive/refs/heads/matplotlib-plotly.zip) rồi giải nén. Thư mục làm việc là nơi chứa đồng thời các tệp `.ipynb`, `requirements.txt`, `datasets/` và `figures/`.
+
+<details>
+<summary><strong>Windows · Cài Anaconda và mở thư mục học liệu</strong></summary>
+
+1. Ta tải [Anaconda Distribution](https://www.anaconda.com/download) và cài đặt theo [hướng dẫn cho Windows](https://www.anaconda.com/docs/getting-started/anaconda/install/windows-gui-install).
+2. Ta mở **Anaconda Prompt** từ trình đơn Start. Lệnh `conda --version` cho biết phiên bản Conda đang dùng.
+3. Nếu đã giải nén vào Downloads, ta chuyển đến thư mục chứa notebook bằng lệnh dưới đây. Nếu vị trí giải nén khác, ta thay đường dẫn trong dấu ngoặc kép bằng đường dẫn thực tế.
+
+```bat
+cd /d "%USERPROFILE%\Downloads\UET.MAT1052-Labs-Materials-matplotlib-plotly"
+dir requirements.txt
+```
+
+</details>
+
+<details>
+<summary><strong>macOS · Cài Anaconda và mở thư mục học liệu</strong></summary>
+
+1. Trong **About This Mac**, ta kiểm tra loại bộ xử lý để chọn [bộ cài Anaconda](https://www.anaconda.com/download) phù hợp. Ta thực hiện theo [hướng dẫn cho macOS](https://www.anaconda.com/docs/getting-started/anaconda/install/mac-gui-install).
+2. Ta mở **Terminal**, chạy `conda --version` rồi chuyển đến thư mục học liệu. Ví dụ dưới đây dùng thư mục Downloads.
+
+```bash
+cd "$HOME/Downloads/UET.MAT1052-Labs-Materials-matplotlib-plotly"
+ls requirements.txt
+```
+
+</details>
+
+<details>
+<summary><strong>Tải bằng Git thay cho tệp ZIP</strong></summary>
+
+Từ thư mục muốn lưu học liệu, ta chạy hai lệnh sau để tải đúng phiên bản và chuyển vào thư mục vừa tạo.
+
+```bash
+git clone --branch matplotlib-plotly --single-branch https://github.com/h2bach/UET.MAT1052-Labs-Materials.git UET.MAT1052-Labs-Materials-matplotlib-plotly
+cd UET.MAT1052-Labs-Materials-matplotlib-plotly
+```
+
+</details>
+
+**Lần đầu sử dụng**, ta tạo một môi trường Python riêng cho học phần, cài các thư viện trong [requirements.txt](./requirements.txt) và mở JupyterLab.
+
+```bash
+conda create -n mat1052-matplotlib-plotly python=3.12 pip
+conda activate mat1052-matplotlib-plotly
+python -m pip install -r requirements.txt
+jupyter lab
+```
+
+**Từ lần học sau**, ta mở cửa sổ lệnh tại thư mục học liệu và chạy hai lệnh sau.
+
+```bash
+conda activate mat1052-matplotlib-plotly
+jupyter lab
+```
+
+Ta mở bài trong danh sách tệp bên trái và giữ cửa sổ lệnh hoạt động trong suốt buổi thực hành. Để tính lại từ đầu, ta chọn **Kernel → Restart Kernel and Run All Cells**. Nếu cần đối chiếu phiên bản thư viện riêng cho tuần 09–15, ta xem [danh sách phiên bản của các bài này](./requirements_w09_w15.txt).
+
+## Đọc và kiểm tra kết quả
+
+Ở tuần 10, mẫu gồm 100 linh kiện có 62 linh kiện đạt chuẩn. Muốn ước lượng độ bất định của tỉ lệ mẫu, ta lấy mẫu lại từ 100 linh kiện đã quan sát. Muốn kiểm định giả thuyết tỉ lệ đạt là 50%, ta tính xác suất theo mốc 0,50. Cùng một số đếm ban đầu dẫn đến hai cách tính vì câu hỏi nghiên cứu đã thay đổi.
+
+Khi tự luyện, ta ghi rõ câu hỏi, đơn vị quan sát và giả định trước khi tính. Sau đó, ta đối chiếu phép tính bằng tay với kết quả Python, giải thích ý nghĩa của con số trong bối cảnh bài toán rồi mới mở lời giải.
+
+## Xử lý lỗi thường gặp
+
+| Hiện tượng | Cách kiểm tra |
 |---|---|
-| 09 | [Khái quát dữ liệu (5/7): Từ mẫu đến tổng thể và khoảng tin cậy](./W9_TuMauDenTongTheVaKhoangTinCay.ipynb) |
-| 10 | [Khái quát dữ liệu (6/7): Bootstrap và mở đầu kiểm định](./W10_BootstrapVaMoDauKiemDinh.ipynb) |
-| 11 | [Khái quát dữ liệu (7/7): Kiểm định hai mẫu, χ² và lực kiểm định](./W11_KiemDinhHaiMauVaChiBinhPhuong.ipynb) |
-| 12 | [Phân tích Nhân quả (1/2): Kết quả tiềm năng và tác động trung bình](./W12_QuanHeNhanQua.ipynb) |
-| 13 | [Phân tích Nhân quả (2/2): Thiết kế thí nghiệm và nghiên cứu quan sát](./W13_ThietKeThiNghiemVaNghienCuuQuanSat.ipynb) |
-| 14 | [Dự đoán (1/2): Đánh giá và cải thiện dự đoán](./W14_DanhGiaVaCaiThienDuDoan.ipynb) |
-| 15 | [Dự đoán (2/2): Quá khớp và hồi quy logistic](./W15_QuaKhopVaHoiQuyLogistic.ipynb) |
+| Không tìm thấy tệp dữ liệu | Ta chạy `%pwd` trong một ô mã. Thư mục hiện tại cần chứa `datasets/` và `figures/`. Trên Colab, ta chạy lại ô chuẩn bị dữ liệu. |
+| Thiếu thư viện hoặc dùng sai nhân Python | Ta chạy `import sys` rồi `print(sys.executable)` để kiểm tra môi trường. Trong JupyterLab, ta chọn **Kernel → Change Kernel** và chọn nhân của môi trường vừa cài. |
+| Lệnh `conda` không được nhận diện | Trên Windows, ta mở Anaconda Prompt. Trên macOS, ta mở lại Terminal sau khi hoàn tất cài đặt. |
+| Hình không thay đổi khi sửa tham số | Ta chạy lại ô tạo dữ liệu trước ô vẽ. Với đồ thị Plotly, ta chạy lại ô dựng hình trong JupyterLab hoặc Colab để sử dụng thanh trượt. |
+| Kết quả khác lời giải sau khi chạy nhiều lần | Ta khôi phục tham số ban đầu và thực thi toàn bộ bài từ đầu để đặt lại trạng thái của bộ sinh số ngẫu nhiên. |
 
+## Nguồn học liệu
 
-# Phụ lục
+Nội dung bám theo học phần UET.MAT1052 và tài liệu do TS. Hoàng Thị Điệp, TS. Nghiêm Nguyễn Việt Dũng và TS. Lê Thị Hường, Khoa Công nghệ Thông tin, Trường Đại học Công nghệ, ĐHQGHN biên dịch. Cách tổ chức chủ đề có tham khảo *Stat 20 — Introduction to Probability and Statistics* của UC Berkeley.
 
-## Phụ lục A - Cài Anaconda và JupyterLab trên Windows
-
-### A.1. Chuẩn bị
-
-- Dùng Windows 64-bit còn được Anaconda hỗ trợ; xem [yêu cầu hệ thống hiện hành](https://www.anaconda.com/docs/getting-started/anaconda/system-requirements).
-- Dành tối thiểu khoảng 5 GB dung lượng trống cho Anaconda Distribution, chưa kể dữ liệu cá nhân.
-- Nên dùng Chrome, Edge hoặc Firefox phiên bản mới.
-
-### A.2. Cài Anaconda Distribution
-
-1. Mở [trang tải Anaconda](https://www.anaconda.com/download).
-2. Chọn **Windows 64-Bit Graphical Installer** của Anaconda Distribution.
-3. Mở file `.exe` từ thư mục Downloads.
-4. Chọn **Just Me (Recommended)**, trừ khi máy dùng chung và quản trị viên yêu cầu cách khác.
-5. Chọn thư mục cài đặt không có dấu, ký tự đặc biệt hoặc khoảng trắng. Nếu tên tài khoản Windows có dấu/khoảng trắng, có thể dùng `C:\anaconda3`.
-6. Giữ tùy chọn tạo shortcut. **Không chọn** `Add Anaconda3 to my PATH environment variable`; Anaconda khuyến nghị dùng Anaconda Prompt hoặc Navigator để tránh xung đột với Python khác.
-7. Chọn **Install**, chờ cài xong rồi chọn **Finish**.
-
-Hướng dẫn chính thức: [Windows graphical installer - Anaconda](https://www.anaconda.com/docs/getting-started/anaconda/install/windows-gui-install).
-
-### A.3. Kiểm tra cài đặt
-
-Mở Start, tìm **Anaconda Prompt**, sau đó chạy:
-
-```bat
-conda list
-```
-
-Nếu xuất hiện danh sách gói, Anaconda đã hoạt động.
-
-### A.4. Tạo môi trường cho học phần
-
-Trong Anaconda Prompt, chạy:
-
-```bat
-conda create -n uet-mat1052-matplotlib-plotly -c conda-forge python=3.12 jupyterlab numpy pandas matplotlib scipy plotly statsmodels
-conda activate uet-mat1052-matplotlib-plotly
-```
-
-Khi được hỏi `Proceed ([y]/n)?`, nhập `y` rồi nhấn Enter.
-
-### A.5. Mở repository trong JupyterLab
-
-Ví dụ nếu thư mục học liệu nằm trong Downloads:
-
-```bat
-cd /d "C:\Users\<ten-cua-ban>\Downloads\UET.MAT1052-Labs-Materials"
-jupyter lab
-```
-
-Trình duyệt sẽ mở JupyterLab. Trong cột file bên trái, mở notebook theo thứ tự W1 đến W7. Giữ cửa sổ Anaconda Prompt đang chạy; khi muốn dừng JupyterLab, quay lại cửa sổ đó và nhấn `Ctrl + C`.
-
-Từ lần học sau, chỉ cần:
-
-```bat
-conda activate uet-mat1052-matplotlib-plotly
-cd /d "duong-dan-den\UET.MAT1052-Labs-Materials"
-jupyter lab
-```
-
-Bạn cũng có thể mở **Anaconda Navigator**, chọn môi trường `uet-mat1052-matplotlib-plotly` và chọn **Launch** tại JupyterLab.
-
-## Phụ lục B - Cài Anaconda và JupyterLab trên macOS
-
-### B.1. Xác định loại chip
-
-Mở **Apple menu > About This Mac**:
-
-- nếu thấy Apple M1, M2, M3, M4 hoặc mới hơn, máy dùng **Apple silicon**;
-- nếu thấy Intel Processor, máy dùng **Intel**.
-
-Anaconda hiện cung cấp bộ cài mới cho Apple silicon. Việc xây dựng gói mới cho Intel Mac đã dừng; máy Intel có thể dùng [kho bộ cài cũ](https://repo.anaconda.com/archive/) hoặc chuyển sang Google Colab nếu gặp vấn đề tương thích.
-
-### B.2. Cài Anaconda Distribution
-
-1. Mở [trang tải Anaconda](https://www.anaconda.com/download).
-2. Với Apple silicon, chọn **64-Bit (Apple silicon) Graphical Installer**.
-3. Mở file `.pkg`, chọn **Continue**, đọc và chấp nhận điều khoản nếu đồng ý.
-4. Chọn vị trí cài đặt và chọn **Install**. Bộ cài đồ họa mặc định đặt Anaconda tại `/opt/anaconda3`.
-5. Sau khi hoàn tất, đóng và mở lại Terminal.
-
-Hướng dẫn chính thức: [macOS graphical installer - Anaconda](https://www.anaconda.com/docs/getting-started/anaconda/install/mac-gui-install).
-
-### B.3. Kiểm tra và tạo môi trường
-
-Mở Terminal rồi chạy:
-
-```bash
-conda list
-conda create -n uet-mat1052-matplotlib-plotly -c conda-forge python=3.12 jupyterlab numpy pandas matplotlib scipy plotly statsmodels
-conda activate uet-mat1052-matplotlib-plotly
-```
-
-Nếu Terminal báo `conda: command not found`, thử đóng/mở lại Terminal. Với vị trí cài mặc định, có thể chạy:
-
-```bash
-source /opt/anaconda3/bin/activate
-conda init
-```
-
-Sau đó đóng và mở lại Terminal.
-
-### B.4. Mở repository trong JupyterLab
-
-Ví dụ nếu thư mục nằm trong Downloads:
-
-```bash
-cd "$HOME/Downloads/UET.MAT1052-Labs-Materials"
-jupyter lab
-```
-
-JupyterLab sẽ mở trong trình duyệt. Giữ Terminal đang chạy; khi muốn dừng, quay lại Terminal và nhấn `Control + C`.
-
-Bạn cũng có thể mở **Launchpad > Anaconda-Navigator**, chọn môi trường `uet-mat1052-matplotlib-plotly` và chọn **Launch** tại JupyterLab.
-
-## Phụ lục C - Dùng Google Colab khi không cài được JupyterLab
-
-[Google Colab](https://colab.research.google.com/) là dịch vụ Jupyter Notebook chạy trên trình duyệt và không yêu cầu cài đặt cục bộ. Cần có tài khoản Google và kết nối Internet.
-
-### C.1. Mở notebook
-
-Cách nhanh nhất là dùng liên kết **Mở bằng Colab** trong bảng [Học liệu hiện có](#3-học-liệu-hiện-có).
-
-Một cách khác:
-
-1. Mở [Google Colab](https://colab.research.google.com/) và đăng nhập.
-2. Chọn **File > Upload notebook**.
-3. Chọn một file `.ipynb` đã tải về.
-4. Chọn **File > Save a copy in Drive** để tạo bản riêng trước khi chỉnh sửa.
-
-### C.2. Lấy dữ liệu đi kèm
-
-Mở notebook riêng lẻ trên Colab không tự động tải thư mục `datasets/` và `figures/`. Trước khi chạy các ô còn lại, thêm một ô mã ở đầu notebook và chạy **một lần**:
-
-```python
-%cd /content
-!git clone --depth 1 --branch matplotlib-plotly --single-branch https://github.com/h2bach/UET.MAT1052-Labs-Materials.git
-%cd /content/UET.MAT1052-Labs-Materials
-```
-
-Sau bước này, các đường dẫn như `datasets/penguins.csv` sẽ hoạt động. Nếu đã clone trong phiên hiện tại, không cần chạy lại lệnh `git clone`.
-
-Nếu Colab báo thiếu thư viện, chạy:
-
-```python
-%pip install -q numpy pandas matplotlib scipy plotly statsmodels
-```
-
-### C.3. Chạy và lưu kết quả
-
-- Chạy từng ô bằng nút tam giác hoặc `Shift + Enter`.
-- Chỉ chọn **Runtime > Run all** sau khi đã đọc và tin cậy mã trong notebook.
-- File tải trực tiếp vào máy ảo Colab chỉ tồn tại tạm thời và có thể mất khi phiên hết hạn hoặc bị ngắt.
-- Lưu notebook vào Google Drive hoặc tải kết quả về máy trước khi kết thúc.
-- Máy ảo, thư viện cài thêm và file cục bộ không tự động đi cùng khi chia sẻ notebook.
-- Chỉ gắn Google Drive hoặc cấp quyền truy cập file cho notebook mà bạn tin cậy.
-
-Tài liệu chính thức: [Google Colab FAQ](https://research.google.com/colaboratory/faq.html).
-
-## Phụ lục D - Xử lý lỗi thường gặp
-
-### `ModuleNotFoundError`
-
-Kiểm tra đã kích hoạt đúng môi trường rồi cài lại các thư viện:
-
-```bash
-conda activate uet-mat1052-matplotlib-plotly
-conda install -c conda-forge numpy pandas matplotlib scipy plotly statsmodels
-```
-
-### `FileNotFoundError` với file trong `datasets/` hoặc `figures/`
-
-Notebook đang được chạy từ sai thư mục hoặc đã bị tách khỏi repository. Dừng JupyterLab, chuyển đến thư mục gốc `UET.MAT1052-Labs-Materials`, rồi chạy lại `jupyter lab`.
-
-### `jupyter` hoặc `conda` không được nhận diện
-
-- Windows: dùng **Anaconda Prompt**, không dùng Command Prompt thông thường khi mới cài.
-- macOS: đóng/mở lại Terminal; nếu cần, thực hiện bước `source /opt/anaconda3/bin/activate` và `conda init` trong Phụ lục B.
-
-### Notebook dùng sai Python kernel
-
-Trong JupyterLab, chọn **Kernel > Change Kernel** và chọn kernel thuộc môi trường `uet-mat1052-matplotlib-plotly`, sau đó chọn **Restart Kernel and Run All Cells**.
-
-### Đồ thị Plotly không hiển thị hoặc mất tương tác
-
-Chạy lại ô thiết lập Plotly ở đầu notebook và thử làm mới trang JupyterLab. Ba notebook W5–W7 dùng `pio.renderers.default = "plotly_mimetype"` cho JupyterLab; khi chạy trên Colab, đổi giá trị này thành `"colab"`. Nếu đang xem bản tĩnh trên GitHub, hãy mở notebook bằng JupyterLab hoặc Colab để sử dụng đầy đủ tương tác.
-
-## Nguồn hướng dẫn kỹ thuật
-
-- [Anaconda - Windows graphical installer](https://www.anaconda.com/docs/getting-started/anaconda/install/windows-gui-install)
-- [Anaconda - macOS graphical installer](https://www.anaconda.com/docs/getting-started/anaconda/install/mac-gui-install)
-- [Anaconda - System requirements](https://www.anaconda.com/docs/getting-started/anaconda/system-requirements)
-- [JupyterLab - Installation](https://jupyterlab.readthedocs.io/en/stable/getting_started/installation.html)
-- [Google Colab - Frequently Asked Questions](https://research.google.com/colaboratory/faq.html)
+Ta có thể tra cứu [nguồn của từng bộ dữ liệu](./datasets/README.md), [hướng dẫn cài đặt JupyterLab](https://jupyterlab.readthedocs.io/en/stable/getting_started/installation.html) và [các câu hỏi thường gặp về Google Colab](https://research.google.com/colaboratory/faq.html).
