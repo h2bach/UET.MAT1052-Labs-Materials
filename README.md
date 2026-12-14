@@ -130,9 +130,9 @@ Lộ trình nội dung bám theo học phần UET.MAT1052, biên dịch bởi TS
 
 ---
 
-## Notebook tuần 09–15 (bổ sung 17/11/2026)
+## Notebook tuần 09–15
 
-Bảy tuần tiếp theo đã có đủ hai bản thực hành cục bộ, kèm dữ liệu, hình và kết quả đã chạy. Mở [hướng dẫn và mục lục tuần 09–15](./README_W09_W15.md).
+Mỗi bài gồm phần giải thích, ví dụ tính bằng tay, mã Python và bài tập có lời giải. Ta có thể mở [hướng dẫn thực hành tuần 09–15](./README_W09_W15.md) hoặc [tra cứu từng mục theo trang bài giảng](./SOURCE_ALIGNMENT.md).
 
 | Tuần | Bài |
 |---|---|

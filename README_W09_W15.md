@@ -2,7 +2,7 @@
 
 ThS. Hoàng Hữu Bách — BM. Khoa học & Kỹ thuật tính toán - Khoa Công nghệ Thông tin, VNU-UET
 
-Bản **Matplotlib/Plotly**, bổ sung ngày 17/11/2026. Mỗi tuần là một notebook vừa giảng giải vừa tính toán, có lộ trình học trên lớp/tự luyện/đọc sâu, mục lục nhảy tới phần, câu hỏi dự đoán, tính tay, đáp án thu gọn và ô “Thử đổi”. Các ví dụ/bài tập của slide được giữ theo tên gốc; không tự gán mã hay mức độ mà slide không có.
+Bản **Matplotlib và Plotly** dành cho tuần 09–15. Ta có thể đọc trực tiếp phần lý thuyết, lời giải và kết quả đã lưu. Để khảo sát ảnh hưởng của các tham số, ta cần chạy các ô mã theo đúng thứ tự.
 
 | Tuần | Notebook | Nội dung |
 |---|---|---|
@@ -14,22 +14,16 @@ Bản **Matplotlib/Plotly**, bổ sung ngày 17/11/2026. Mỗi tuần là một 
 | 14 | [Dự đoán (1/2): Đánh giá và cải thiện dự đoán](./W14_DanhGiaVaCaiThienDuDoan.ipynb) | OLS và gradient descent; kiểm định r/β; R²/RSE/RMSE; phần dư/ảnh hưởng; VIF; chọn biến; tương tác. |
 | 15 | [Dự đoán (2/2): Quá khớp và hồi quy logistic](./W15_QuaKhopVaHoiQuyLogistic.ipynb) | Quá khớp; CV/validation/test cuối; sigmoid/odds; logistic; confusion matrix; precision/recall/F1; calibration. |
 
-Hai bản dùng cùng dữ liệu, cùng phần thống kê, cùng bài tập và cùng mã tính toán. Bản Matplotlib/Plotly có hình tĩnh và thanh trượt Plotly ở các hoạt động cỡ mẫu, leverage và ngưỡng phân loại. Bản Plotnine dùng `ggplot`, `aes`, các lớp hình học và facet; thay tham số trong ô rồi chạy lại. Mỗi notebook đã lưu kết quả chạy và hình, nên có thể đọc trước khi mở kernel.
+## Thực hành trên Jupyter
 
-## Mở và chạy
-
-1. Giải nén cả gói, giữ notebook cạnh `datasets/` và `figures/`.
-2. Cài các thư viện trong môi trường Python riêng:
+Ta tải và giải nén toàn bộ kho học liệu và giữ các notebook cùng cấp với thư mục `datasets/`. Trong môi trường Python của học phần, ta thực hiện hai lệnh sau từ thư mục vừa giải nén.
 
 ```bash
 python -m pip install -r requirements_w09_w15.txt
 jupyter lab
 ```
 
-3. Mở bài từ bảng trên, chọn đúng Python kernel rồi **Restart Kernel and Run All Cells**.
-4. Đọc và đoán trước khi chạy; mở đáp án sau khi tự làm. Thay tham số theo hướng dẫn và chạy lại các ô phụ thuộc.
-
-Dữ liệu đã đi kèm; notebook không tải dữ liệu hay cài thư viện khi chạy. Đường dẫn sử dụng `DATA = Path('datasets')`. Với Google Colab, cần đưa cả thư mục dữ liệu vào cùng vị trí làm việc hoặc giải nén cả gói trong phiên; các notebook đã kiểm tra trên Jupyter kernel cục bộ, chưa kiểm tra trực tiếp trong Colab. Phiên bản kiểm tra: Python 3.14.6 và các phiên bản gói ghi trong `requirements_w09_w15.txt`; chúng là bản ghi môi trường đã chạy, không khẳng định chỉ những phiên bản ấy mới hoạt động.
+Sau khi mở bài, ta chọn **Restart Kernel and Run All Cells** để thực thi từ đầu. Dữ liệu đã có trong gói. Các hình minh họa tham khảo được nhúng trong từng notebook và có bản sao trong `figures/`. [Hướng dẫn đọc và dựng biểu đồ](./HUONG_DAN_PLOT.md) trình bày các bước đối chiếu dữ liệu với hình vẽ.
 
 ## Dữ liệu và nguồn
 
@@ -50,11 +44,13 @@ Nguồn dữ liệu: [OpenIntro](https://www.openintro.org/data/), [R: cars](htt
 
 Hình không có dữ liệu gốc đi kèm được dựng từ **mô phỏng ghi rõ**: tổng thể điểm nhà hàng, tác động cá nhân, vùng chồng lấn, trường/lớp/GPA, độ bền vật liệu, đa thức quá khớp và `qc`. Giữ riêng số liệu bài tính tay của slide với số của mô phỏng mới; không ép mô phỏng thành dữ liệu thực. Ảnh/sơ đồ tham khảo từ học liệu gốc có chú thích nguồn, được nhúng trong notebook và lưu thêm trong `figures/`.
 
-## Đối chiếu slide và đề cương
+## Đối chiếu với bài giảng và đề cương
+
+Ta có thể [tra cứu số thứ tự từng ô và trang bài giảng tương ứng](./SOURCE_ALIGNMENT.md).
 
 Slide tuần 09–15 lần lượt có 97, 112, 77, 58, 74, 72, 46 trang. Metadata `source_pages`, `source_exercise`, `source_figure` giúp truy ngược ô về trang nguồn. Tuần 13 trong slide tập trung thiết kế thí nghiệm; notebook vẫn giữ phần này và bổ sung matching/thiết kế thời gian để đáp ứng mục 4.4–4.5 của đề cương. Tuần 12 có phần nối ngắn về gán ngẫu nhiên; tuần 14 có gradient descent để đáp ứng LLO14.1.
 
-Các điểm đã hiệu chỉnh khi chuyển slide:
+### Những điểm cần lưu ý
 
 - SRS yêu cầu mọi tập con cỡ n đồng khả năng; mỗi cá thể có cùng xác suất chưa đủ.
 - Biên sai số của CI là đại lượng của quy trình, không phải cận chắc chắn cho sai số đã xảy ra. Cỡ mẫu dự phòng không bảo đảm số phản hồi chính xác.
@@ -63,5 +59,3 @@ Các điểm đã hiệu chỉnh khi chuyển slide:
 - Các thiết kế quan sát không có thứ hạng đáng tin tuyệt đối; gán ngẫu nhiên và chọn mẫu ngẫu nhiên hỗ trợ hai câu hỏi khác nhau.
 - Dữ liệu dùng chọn mô hình/ngưỡng đóng vai validation; giữ test cuối riêng. CV phải giữ biến đổi trong mỗi fold và giữ cấu trúc thời gian/cụm khi cần.
 - Hạ ngưỡng làm recall không giảm trên cùng dữ liệu; precision không bắt buộc thay đổi đơn điệu.
-
-Xem `QA_REPORT.md` và `SOURCE_ALIGNMENT.md` để biết phạm vi kiểm tra, danh mục bài tập và các hình được dựng lại. Đối chiếu trang là kiểm tra truy vết, không tự là chứng minh mọi câu diễn giải đúng; các phép tính nguồn và hình đã được rà riêng.
